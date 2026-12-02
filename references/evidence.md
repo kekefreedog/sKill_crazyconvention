@@ -4,6 +4,15 @@ The skill is based on the author's instructions, CrazyPHP's documented headers, 
 
 Canonical library: [kekefreedog/CrazyPHP](https://github.com/kekefreedog/CrazyPHP). Locate a project's installed version through its manifests and dependencies. The initial inspection used library commit `18cdcd9`; inspect current files before relying on details that may have changed.
 
+## Explicit array-format preference
+
+The author requests recursively expanded nonempty PHP array literals, including
+single-entry arrays, lists and nested ternary branches. Use one entry per line,
+four-space nesting and aligned `=>` operators with four spaces after the longest
+key and two after the operator. Empty arrays remain compact. This explicit choice
+supersedes compact array examples in older project code; it does not change array
+access or destructuring syntax. See the PHP reference for the complete example.
+
 ## Strong recurring patterns
 
 - Four-space source indentation in PHP, TS, HBS, and authored SCSS; copied styles and some older regions differ.

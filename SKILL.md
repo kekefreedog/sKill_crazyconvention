@@ -1,6 +1,6 @@
 ---
 name: crazyskill
-description: Apply Kévin Zarshenas's coding conventions when writing, editing, formatting, or reviewing PHP, TypeScript, JavaScript, Handlebars, and SCSS in CrazyPHP, CrazyDemo, and related toolkit projects, or when explicitly requested for another project. Covers indentation, spacing, braces, blank lines, naming, comments and headers (a mandatory comment above every statement), single return at the end of functions, code organization, line wrapping, and import order. Use the crazyphp skill separately for framework behavior and architecture.
+description: Apply Kévin Zarshenas's coding conventions when writing, editing, formatting, or reviewing PHP, TypeScript, JavaScript, Handlebars, SCSS, and YAML in CrazyPHP, CrazyDemo, and related toolkit projects, or when explicitly requested for another project. Covers indentation, spacing, braces, blank lines, naming, comments and headers (a mandatory comment above every statement), single return at the end of functions, code organization, line wrapping, and import order. Use the crazyphp skill separately for framework behavior and architecture.
 ---
 
 # CrazySkill
@@ -17,11 +17,13 @@ Apply the author's coding style without changing the behavior of the code. These
 
 ## Common profile
 
-The author confirmed the compact spacing, line-length, single-statement brace, longest-first import, private-naming, comment-per-statement, and single-return rules below. The other defaults consolidate the inspected source. Where the repositories do not establish a single convention, preserve an existing file and make a consistent choice for new code; do not claim a formatter enforces these rules.
+The author confirmed the compact spacing, line-length, single-statement brace, longest-first import, private-naming, comment-per-statement, single-return, expanded PHP arrays, and YAML block-list preferences below. The other defaults consolidate the inspected source. Where the repositories do not establish a single convention, preserve an existing file and make a consistent choice for new code; do not claim a formatter enforces these rules.
 
 | Area           | Convention                                                                                                                                                                                                                    |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Indentation    | Four spaces per source nesting level in PHP, TS/JS, HBS, and SCSS. Do not introduce tabs. YAML follows its own existing indentation, normally two spaces.                                                                     |
+| PHP arrays     | Expand every nonempty array literal recursively, including single-item lists and ternary branches. Put one entry per line, indent four spaces per nesting level, and align sibling `=>` operators with at least four spaces before and two after. Keep empty arrays as `[]`; see the PHP reference. |
+| YAML lists     | Prefer block sequences with one `- value` per line over inline `[a, b]` lists, including single-item collections. Preserve scalar-only fields and empty-list semantics; see the YAML guidance in Comments and organization. |
 | Line endings   | LF. New files end with one newline. Avoid trailing spaces and whitespace-only blank lines. Preserve meaningful whitespace in literal/template content.                                                                        |
 | Braces         | Opening brace on the same line as its declaration/control expression; closing brace aligned with that construct. PHP class braces also stay on the declaration line. Braces may be omitted for a single controlled statement. |
 | PHP/TS spacing | Compact `if(condition){`, compact type annotations such as `value:string` / `):array`, and `}else{`. Keep spaces around assignments, binary operators, and normal arrow declarations.                                         |
@@ -36,6 +38,18 @@ The author confirmed the compact spacing, line-length, single-statement brace, l
 | Returns        | **One `return`, as the last statement of the function/method**, returning a `$result` / `result` variable prepared at the top. No early returns or guard-clause returns (see below).                                       |
 
 LF, a final newline, and removal of incidental trailing whitespace are normalization defaults for new or changed source; the original files are not uniformly clean in these respects.
+
+## Dependency section header
+
+Use this exact three-line dependency section header in PHP, TypeScript, and JavaScript source:
+
+```text
+/**
+ * Dependances
+ */
+```
+
+The spelling `Dependances` is intentional and required. Keep the opening delimiter, title, and closing delimiter on separate lines; do not use one-line headers, `Dependencies`, or a separator banner for this section. Apply the same form when creating or normalizing a dependency header, preserving its surrounding indentation and the imports below it.
 
 ## Mandatory rules: statement comments and single return
 
@@ -62,12 +76,13 @@ These two rules are strict. Apply them to all new PHP and TS/JS code, and to eve
 ## Use the relevant language reference
 
 - [PHP](references/php.md): namespace/use layout, declarations, names, arrays, fluent chains, and a class example.
-- [TypeScript and JavaScript](references/typescript-and-javascript.md): imports, types, arrow/prototype members, callbacks, and a class example.
+- [TypeScript and JavaScript](references/typescript-and-javascript.md): compiler-reference placement, imports, types, arrow/prototype members, callbacks, and a class example.
 - [Handlebars and SCSS](references/hbs-and-scss.md): template nesting and attributes, selectors, declaration spacing, Sass naming and ordering.
-- [Comments and organization](references/comments-and-organization.md): exact header/separator forms, attribution, member documentation, section ordering, and YAML/JSON exceptions.
+- [Comments and organization](references/comments-and-organization.md): exact header/separator forms, attribution, member documentation, section ordering, YAML block-list style, and JSON exceptions.
 
 ## Important formatting boundaries
 
+- Put file-local TypeScript `type` aliases and `interface` declarations at the end of the file, after the main implementation and any registration/export statements. Keep each declaration’s documentation comment directly above it. Dedicated type/declaration modules retain their existing organization.
 - A one-statement conditional or loop may omit braces in the established compact style. Put its body on the next indented line. Use braces for multiple statements, ambiguous nesting, or an `else` whose ownership would be unclear. Comments do not count as statements. Do not create an empty-body `if(...);` accidentally.
 - Import order is a visual convention, not a reason to change initialization order. Sort PHP `use` declarations or independent imports only where safe; leave order-sensitive imports, `require(...)`, CSS loads, polyfills, and registrations in their required order. Measure the declaration as a whole, not individual wrapped lines; do not alphabetize specifiers without an existing rule.
 - Do not force alphabetical member, attribute, object-key, or CSS-property order. Keep related operations together and preserve order that affects runtime, serialization, rendering, or the cascade.
@@ -85,6 +100,7 @@ Before declaring the file compliant, inspect all of the following:
 - Use multiline dependency and class documentation blocks. A one-line summary is not a substitute for the standalone file header or class documentation.
 - Add the appropriate member section banner, such as `Public Static Methods`, even when that section contains only one method.
 - Give each method a multiline docblock with an action title, useful description, and applicable `@param` and `@return` tags. Document response-sending methods as returning void without adding a value return or changing inherited signatures solely for formatting.
+- Expand every nonempty PHP array literal, including nested and single-entry arrays, according to the PHP reference. Keep array access, destructuring, strings and empty arrays intact.
 - Wrap long compound conditions with each logical operand on its own line; split nested argument lists when needed for readability.
 - Wrap function and method calls with many arguments or bulky arguments (especially inline associative arrays): put one argument per line, expand array entries onto separate indented lines, and put the closing `);` on its own line. See the PHP reference for the required layout.
 - Use double-quoted PHP strings by default, including regular expressions when doing so preserves escaping and interpolation semantics.

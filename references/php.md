@@ -19,7 +19,42 @@ Keep four spaces per block. Every statement has its own `#` comment directly abo
 
 Use one space after commas and around assignments and binary operators. Keep member access tight: `$item->name`, `ClassName::method()`. Default to double-quoted strings when no existing local convention dictates otherwise; single quotes can keep interpolation literal or avoid unnecessary escapes. Preserve the behavior of existing literals.
 
-Align related associative-array `=>` operators for readability, using spaces. Do not vertically align unrelated declarations across a whole class. Use short arrays and multiline arrays when entries need their own comments or become hard to scan. Preserve the surrounding trailing-comma style; a trailing comma is appropriate for a newly authored multiline array.
+## Expanded array literals
+
+Expand every **nonempty PHP array literal** onto multiple lines, including associative arrays, indexed lists, single-entry arrays, nested values, function arguments, parameter defaults, return values and ternary branches. Do this recursively instead of keeping a small inner array inline.
+
+- Keep the opening `[` with its introducing expression (`? [`, `: [`, `=>  [` or a call argument).
+- Put one entry per line and indent it four spaces beyond the array's opening-line indentation. Align the closing `]` with that indentation.
+- Align sibling `=>` operators within each array: pad the longest key with four spaces before `=>`, align shorter keys to it, and use two spaces after it. Align each nested array independently. For multiline keys, preserve readable indentation without aligning unrelated expressions.
+- Keep empty arrays compact as `[]`. Preserve an existing `array()` spelling when formatting legacy code; apply the same multiline layout to its nonempty contents.
+- Preserve element order, keys, values, references, unpacking, comments and existing trailing commas. Preserve formatting inside strings, heredocs and templates. Array indexing such as `$router["app"]`, append syntax `$items[]`, destructuring and PHP attributes are not array literals.
+- When a task is explicitly formatting-only, restrict edits to whitespace: do not restructure returns, add statement comments or apply unrelated conventions as a side effect.
+
+```php
+# Preserve the response envelope for the selected route
+$content = $parameter === "app"
+    ? [
+        "Router"    =>  $router["app"]
+    ]
+    : [
+        "config"    =>  [
+            "Router"    =>  $router
+        ]
+    ]
+;
+```
+
+The same rule applies to indexed values:
+
+```php
+# Select the permitted read operations
+$methods = [
+    "GET",
+    "HEAD"
+];
+```
+
+## Class example
 
 ```php
 <?php declare(strict_types=1);
@@ -75,8 +110,8 @@ class ProjectLabels {
 
             # Add the project label
             $result[] = [
-                "id"    => $project["id"],
-                "label" => $project["name"],
+                "id"       =>  $project["id"],
+                "label"    =>  $project["name"],
             ];
 
         }

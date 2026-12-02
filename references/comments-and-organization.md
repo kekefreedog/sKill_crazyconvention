@@ -88,7 +88,7 @@ The common class order is static metadata/constants and properties, instance pro
 
 File order is generally header → namespace where applicable → dependencies → supporting declarations → main class/function → required registration or export. Retain a CrazyPHP page's bottom-of-file registration and any initialization order.
 
-Preserve literal section labels consumed by tooling, including partial/style registration sections. The source often spells the dependency heading `Dependances`; preserve it in an existing block. Use `Dependencies` in new blocks when no generator or local convention requires the existing spelling.
+Preserve literal section labels consumed by tooling, including partial/style registration sections. Dependency sections always use the exact three-line `Dependances` docblock defined in the skill's Dependency section header rule. This applies to PHP, TypeScript, and JavaScript, including new files; do not shorten it to a one-line comment or use the spelling `Dependencies`.
 
 ## Handlebars headers
 
@@ -141,3 +141,25 @@ Use `///` documentation for functions/mixins with accurate Sass types, parameter
 ## YAML and JSON when accompanying the code
 
 YAML uses the documented `# #` header boundary, `#` lines, metadata, and `#` section separators. Preserve its established indentation, commonly two spaces per nesting level. JSON cannot contain comment headers; do not add them. Follow the target configuration's existing schema and key order instead of applying source-code naming rules to data.
+
+Prefer YAML block sequences with one value per line, introduced by `-`, over inline
+flow sequences such as `[Project, Task]`. Apply the same style to single-item
+collections. Where the schema accepts either a scalar or a list for a collection
+(such as domains, whitelists or blacklists), prefer a one-item block list. Keep
+scalar-only fields as scalars; do not change a field's meaning just to add a dash.
+
+```yaml
+domains:
+  - automation.example.com
+entities:
+  whitelist:
+    - Project
+    - Task
+methods:
+  whitelist:
+    - "*"
+```
+
+Preserve value order, comments and required quotes. Retain `[]` for an empty sequence:
+a bare key or a lone `-` represents null, not an empty list. This preference concerns
+YAML; keep the valid array syntax of PHP, JavaScript, TypeScript and JSON.

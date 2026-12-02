@@ -8,8 +8,21 @@ Apply the common profile in `SKILL.md`. TypeScript examples use the compact type
 - Use camelCase for functions, variables, parameters, and ordinary members: `projectCount`, `currentProject`, `readProjects`. New private TypeScript properties and methods use `_camelCase`, such as `_projectName` and `_loadProjects`; do not add underscores to ordinary local variables.
 - Use `UPPER_SNAKE_CASE` for true shared constants, such as `DEFAULT_OPTIONS`; a local `const` variable remains camelCase. Framework static properties such as `className`, `html`, `template`, and `styles` keep their declared API names.
 - Keep existing utility/function modules' lower-camel filenames. CrazyPHP page/component folders use PascalCase with `index.ts`, `template.hbs`, and `style.scss`; do not flatten or rename that layout as a style correction.
-- Organize file header → dependencies → supporting types when needed → documented main class/function → required registration/export. Preserve compiler directives that must remain adjacent to their target statement.
+- Organize file header → optional compiler-reference section → dependencies → documented main class/function → required registration/export → file-local supporting types and interfaces. Keep supporting declarations at the end of the file with their documentation comments; dedicated type/declaration modules retain their existing organization. Preserve compiler directives that must remain adjacent to their target statement.
 - Match the target's export and loader contract. Existing HBS/SCSS `require(...)` calls and CommonJS helper exports are not automatically errors to convert to ES imports.
+
+## Compiler references
+
+When a TypeScript file needs `/// <reference types="webpack/module" />`, keep its normal multiline file header first, followed by this separate section before the dependency block:
+
+```ts
+/**
+ * Webpacks
+ */
+/// <reference types="webpack/module" />
+```
+
+Keep the directive on its own line outside the block comment. Only comments or other triple-slash directives may precede it; place it before imports, declarations and executable statements so TypeScript still recognizes it. Preserve the existing file header and its metadata. Add this section only where the Webpack type reference is needed.
 
 ## Spacing, statements, and member forms
 
